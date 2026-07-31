@@ -1,0 +1,229 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   DESIGN TOKENS — ported 1:1 from the original style.css :root
+   ============================================================ */
+@theme {
+  --color-base: #050806;
+  --color-soft: #080f0c;
+  --color-panel: #0c1613;
+  --color-line: #16241d;
+  --color-brand: #34d399;
+  --color-brand-bright: #5eeab0;
+  --color-brand-deep: #0b3d2e;
+  --color-ink: #eaf6f1;
+  --color-muted: #7c948c;
+  --color-dim: #4d5f58;
+
+  --font-sans: 'Manrope', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ---------- animations ---------- */
+  --animate-fade-up: fadeUp 0.8s ease both;
+  --animate-pulse-dot: pulseDot 2s ease-in-out infinite;
+  --animate-blink: blink 0.9s steps(1) infinite;
+  --animate-scroll-move: scrollMove 1.8s ease-in-out infinite;
+  --animate-symbol-float: symbolFloat 8s ease-in-out infinite;
+  --animate-bubble: bubbleFloat 4.5s ease-in-out infinite;
+  --animate-bubble-alt: bubbleFloatAlt 4.5s ease-in-out infinite;
+  --animate-halo: haloPulse 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  /* light blooms outward from the avatar, fades, and repeats */
+  @keyframes haloPulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    70% {
+      transform: scale(1.28);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.28);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulseDot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes scrollMove {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    50% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    51% {
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+
+  @keyframes symbolFloat {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(4deg);
+    }
+  }
+
+  @keyframes bubbleFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes bubbleFloatAlt {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px) translateX(2px);
+    }
+  }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  /* Only <html> may be a scroll container. Giving `height: 100%` +
+     `overflow-x: hidden` to <body> as well would turn the body into a second
+     scroller, which pins window.scrollY at 0 and breaks scroll-driven UI. */
+  /* No `scroll-behavior: smooth` here on purpose — lib/scrollToSection.ts
+     runs its own rAF tween, and native smooth scrolling would fight it. */
+  html {
+    overflow-x: hidden;
+    background: var(--color-base);
+  }
+
+  body {
+    min-height: 100%;
+    background: var(--color-base);
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    /* the custom cursor replaces the native one on fine pointers */
+    cursor: none;
+  }
+
+  /* fixed topbar clearance for in-page anchors */
+  section[id] {
+    scroll-margin-top: 90px;
+  }
+
+  ::selection {
+    background: rgb(52 211 153 / 0.25);
+    color: var(--color-ink);
+  }
+
+  /* ---------- emerald scrollbar ---------- */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-brand) var(--color-base);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-base);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--color-base);
+    border-radius: 999px;
+    background: linear-gradient(var(--color-brand), var(--color-brand-deep));
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand-bright);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--color-base);
+  }
+}
+
+/* On touch / coarse pointers the custom cursor is hidden and the
+   native one comes back — same behaviour as the original site. */
+@media (hover: none), (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
+/* Bullet marker shared by the timeline + project description lists */
+@utility list-arrow {
+  list-style: none;
+
+  & > li {
+    position: relative;
+    padding-left: 18px;
+  }
+
+  & > li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--color-brand);
+    font-size: 0.8rem;
+  }
+}
+
+/*
+ * Reduced motion: switch off the animations that actually travel across the
+ * screen — floating glyphs, drifting skill pills, entrance slides.
+ *
+ * The small in-place pulses (avatar halo, timeline markers, the typing
+ * caret) are deliberately kept: they stay within a few pixels, they're
+ * central to the design, and a blanket `*{animation:none}` here silently
+ * disabled them everywhere, which is not what's wanted.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .animate-symbol-float,
+  .animate-bubble,
+  .animate-bubble-alt,
+  .animate-fade-up {
+    animation: none !important;
+  }
+}
