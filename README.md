@@ -1,6 +1,6 @@
 # Maryam Fatima — Portfolio (React + TypeScript + Tailwind)
 
-A React rewrite of the original static `simple-portfoliio` site. The design —
+The design —
 emerald-on-near-black, `Space Grotesk` / `Manrope` / `JetBrains Mono`, the
 particle constellation, the custom cursor, the typewriter role line — is
 preserved 1:1; only the implementation changed.
