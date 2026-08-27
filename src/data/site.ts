@@ -23,7 +23,7 @@ export const profile: Profile = {
   location: 'Sadiq Abad, Pakistan',
   email: 'maryam27cs@gmail.com',
   availability: 'Open to Opportunities',
-  resumeUrl: '/Maryam-Fatima-Resume.pdf',
+  resumeUrl: '/Maryam-Resume.pdf',
   photo: '/maryam.png',
 }
 
