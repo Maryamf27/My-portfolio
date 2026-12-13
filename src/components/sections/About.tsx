@@ -11,9 +11,9 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative z-2 border-t border-line bg-gradient-to-b from-base to-soft px-6 pt-30 pb-35"
+      className="relative z-2 border-t border-line bg-linear-to-b from-base to-soft px-6 pt-30 pb-35"
     >
-      <div className="mx-auto max-w-[1140px]">
+      <div className="mx-auto max-w-285">
         <SectionHead eyebrow="ABOUT" title="The Developer Behind the Code" />
 
         <div className="grid items-start gap-16 min-[900px]:grid-cols-2 min-[900px]:gap-14">
@@ -24,10 +24,10 @@ export default function About() {
             <CodeCard />
           </Reveal>
 
-          <Reveal className="flex min-w-0 flex-col gap-[30px]">
+          <Reveal className="flex min-w-0 flex-col gap-7.5">
             <div>
               <div className="font-display text-[1.4rem] font-bold text-ink">{about.greeting}</div>
-              <p className="mt-4 text-base leading-[1.8] text-muted">
+              <p className="mt-4 text-base leading-[1.8]">
                 <RichText text={about.intro} />
               </p>
             </div>
@@ -39,7 +39,7 @@ export default function About() {
                 Let&apos;s Connect →
               </Button>
               <Button href={profile.resumeUrl} variant="ghost" size="sm" download>
-                <Icon name="download" className="size-[15px]" />
+                <Icon name="download" className="size-3.75" />
                 Download Resume
               </Button>
             </div>

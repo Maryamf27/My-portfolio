@@ -5,7 +5,7 @@ import SkillClusterCard from './skills/SkillClusterCard'
 export default function Skills() {
   return (
     <section id="skills" className="relative z-2 border-t border-line bg-base px-6 pb-35">
-      <div className="mx-auto max-w-[1140px]">
+      <div className="mx-auto max-w-285">
         <SectionHead eyebrow="SKILLS" title="Tools & Technologies I Work With" />
 
         {/* min(300px,100%) so the track can shrink below 300px on narrow

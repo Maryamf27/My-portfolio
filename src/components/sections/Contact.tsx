@@ -6,9 +6,9 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative z-2 border-t border-line bg-gradient-to-b from-soft to-base px-6 pt-30 pb-35"
+      className="relative z-2 border-t border-line bg-linear-to-b from-soft to-base px-6 pt-30 pb-35"
     >
-      <div className="mx-auto max-w-[1140px]">
+      <div className="mx-auto max-w-285">
         <SectionHead eyebrow="CONTACT" title="Let's Work Together" />
 
         <div className="grid items-start gap-12 min-[900px]:grid-cols-[1fr_1.4fr] min-[900px]:gap-16">

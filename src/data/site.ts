@@ -19,7 +19,7 @@ import type {
 
 export const profile: Profile = {
   name: 'Maryam Fatima',
-  role: 'MERN Stack Developer',
+  role: 'Full Stack Developer',
   location: 'Sadiq Abad, Pakistan',
   email: 'maryam27cs@gmail.com',
   availability: 'Open to Opportunities',
@@ -45,6 +45,8 @@ export const navSections: NavSection[] = [
 ]
 
 export const typewriterRoles: string[] = [
+  'Full Stack Developer',
+  'PERN Stack Developer',
   'MERN Stack Developer',
   'React & Node.js Engineer',
   'Building Scalable Web Apps',
@@ -72,16 +74,16 @@ export const heroSymbols: HeroSymbol[] = [
 ]
 
 export const stats: Stat[] = [
-  { value: '2', label: 'INTERNSHIPS' },
-  { value: '5+', label: 'PROJECTS SHIPPED' },
-  { value: '10+', label: 'TECHNOLOGIES' },
+  { value: '4', label: 'INTERNSHIPS' },
+  { value: '10+', label: 'PROJECTS SHIPPED' },
+  { value: '15+', label: 'TECHNOLOGIES' },
 ]
 
 /** `**double asterisks**` mark emphasised spans — see components/ui/RichText. */
 export const about: About = {
   greeting: "Hi, I'm Maryam 👋",
   intro:
-    "I'm a **MERN Stack Developer** based in Rahim Yar Khan, Pakistan, focused on building full-stack web applications that are fast, accessible, and genuinely enjoyable to use. From architecting REST APIs to shipping pixel-perfect, responsive interfaces, I care about writing clean, type-safe code at every layer of the stack. Outside of internships and freelance projects, I'm constantly experimenting with new tools in the JavaScript ecosystem to sharpen my craft.",
+    "I'm a **Full Stack Developer** based in Sadiq Abad , Pakistan, focused on building full-stack web applications using **MERN** and **PERN** stacks that are fast, accessible, and genuinely enjoyable to use. From architecting REST APIs to shipping pixel-perfect, responsive interfaces, I care about writing clean, type-safe code at every layer of the stack. Outside of internships and freelance projects, I'm constantly experimenting with new tools in the JavaScript ecosystem to sharpen my craft.",
   education: {
     degree: 'BS Computer Science',
     school: 'IUB, Bwp',
@@ -90,6 +92,16 @@ export const about: About = {
 }
 
 export const experience: ExperienceEntry[] = [
+  {
+    date: 'SEP 2026 — DEC 2026',
+    role: 'Full Stack Developer Intern',
+    company: 'MercurySols Company, RYK',
+    points: [
+      'Built and shipped four web applications end to end, including QuickSeats, Screenshot Studio and Entry Test Arena ',
+      'Worked across the full stack: Express and MongoDB APIs with Stripe payments and Socket.IO, Supabase and PostgreSQL with Row Level Security, and Next.js/TypeScript frontends deployed on Vercel.',
+      'Built Resonance, a resume builder with live preview, switchable templates, PDF export and a guest-first flow where an account is optional.'
+    ],
+  },
   {
     date: 'DEC 2025 — MARCH 2026',
     role: 'MERN Stack Developer Intern',
