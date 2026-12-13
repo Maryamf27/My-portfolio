@@ -83,7 +83,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           /* inset-3 leaves a little breathing room around the shot; the
              wrapper is absolute so it adopts the row height set by the copy
              column, and clips the image as it scales on hover */
-          <div className="absolute inset-3 md:top-0 lg:top-0 sm:top-0 overflow-hidden rounded-lg">
+          <div className="absolute inset-3 md:top-0 lg:top-20 sm:top-0 overflow-hidden rounded-lg">
             <img
               src={project.shot}
               alt={project.shotAlt}

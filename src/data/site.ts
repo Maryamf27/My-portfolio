@@ -131,17 +131,56 @@ export const skillClusters: SkillCluster[] = [
     icon: 'server',
     title: 'Backend',
     subtitle: 'Logic & infrastructure',
-    items: ['Node.js', 'Express.js', 'RESTful APIs', 'JWT Authentication', 'WebSocket'],
+    items: ['Node.js', 'Express.js', 'PostgreSQL', 'RESTful APIs', 'JWT Authentication', 'WebSocket'],
   },
   {
     icon: 'database',
     title: 'Database & Tools',
     subtitle: 'Storage & workflow',
-    items: ['MongoDB', 'Mongoose', 'Socket.io', 'Git & GitHub', 'Postman', 'VS Code'],
+    items: ['MongoDB', 'Mongoose', 'PostgreSQL', 'Socket.io', 'Git & GitHub', 'Postman', 'VS Code'],
   },
 ]
 
 export const projects: Project[] = [
+  {
+    featured: true,
+    title: 'Quick Seats',
+    description: [
+      'Full-stack ticket-booking platform.',
+      'Customers browse events, pick seats on a live seat map, hold them for a few minutes and pay with Stripe. Organizers publish events and track sales; administrators run the platform.',
+    ],
+    tech: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'Redis', 'BullMQ', 'Socket.io', 'Stripe'],
+    live: 'https://frontend-seven-ivory-n48nzilo6o.vercel.app/',
+    github: 'https://github.com/Maryamf27/Quick-Seats',
+    shot: '/projects/quickseats.jpg',
+    shotAlt: 'Quick Seats screenshot',
+  },
+  {
+    featured: true,
+    title: 'Entry Tests Arena',
+    description: [
+      'Full-stack Pakistan admission tests reward students who practise consistently, understand why an answer is right, and have rehearsed under real exam conditions. MDCAT Arena brings all three together in one clean, distraction-free workspace.',
+      'Pick an exam track, drill a subject, read the explanation behind every question, then measure yourself in a timed mock exam. Every attempt is saved to your private account, so your progress is always visible',
+    ],
+    tech: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Supabase'],
+    live: 'https://entry-test-arena.vercel.app/',
+    github: 'https://github.com/Maryamf27/Entry-Test-Arena',
+    shot: '/projects/entryTest.jpg',
+    shotAlt: 'Entry test Arena screenshot',
+  },
+  {
+    featured: true,
+    title: 'Screenshot Studio',
+    description: [
+      'Enterprise-grade, full-stack visual design platform engineered to streamline the creation of high-quality App Store and Google Play marketing assets.',
+      'Users can transform raw mobile screenshots into polished, publication-ready visuals through customizable templates, advanced editing capabilities, real-time canvas rendering, responsive device frames, and automated multi-format export.',
+    ],
+    tech: ['React.js', 'Next.js', 'Zustand', 'Tailwind CSS'],
+    live: 'https://screenshot-studio-pi.vercel.app/',
+    github: 'https://github.com/Maryamf27/screenshot-studio',
+    shot: '/projects/screenshotStudio.jpg',
+    shotAlt: 'Screenshot Studio screenshot',
+  },
   {
     featured: true,
     title: 'AI Travel Planner',
