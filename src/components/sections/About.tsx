@@ -27,7 +27,7 @@ export default function About() {
           <Reveal className="flex min-w-0 flex-col gap-7.5">
             <div>
               <div className="font-display text-[1.4rem] font-bold text-ink">{about.greeting}</div>
-              <p className="mt-4 text-base leading-[1.8]">
+              <p className="mt-4 leading-[1.8] text-muted">
                 <RichText text={about.intro} />
               </p>
             </div>
